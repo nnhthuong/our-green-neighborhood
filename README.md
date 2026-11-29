@@ -1,6 +1,6 @@
 # 🏘️ Khu Phố Xanh — Our Green Neighbourhood
 
-Học liệu tương tác của chủ đề **GREEN HOME 5D** (Tiếng Anh 7, THCS Lương Thế Vinh): một trò chơi giả lập xây khu phố, dùng **chính ảnh các mô hình nhà bằng vật liệu tái chế do học sinh làm**.
+Học liệu tương tác của chủ đề **MY HOME, OUR GREEN FUTURE** (Tiếng Anh 7, THCS Lương Thế Vinh): một trò chơi giả lập xây khu phố, dùng **chính ảnh các mô hình nhà bằng vật liệu tái chế do học sinh làm**.
 
 ## ▶️ Chơi trực tuyến
 
@@ -8,6 +8,11 @@ Bật GitHub Pages cho kho này (Settings → Pages → Deploy from a branch →
 **https://nnhthuong.github.io/our-green-neighborhood/**
 
 Hoặc tải file `index.html` về và mở bằng trình duyệt — trò chơi chạy hoàn toàn trong một file, không cần mạng.
+
+## 🧩 Design Studio & Green Choices Quiz
+
+Trang học liệu thứ hai của cùng chủ đề (Lesson 1): bài trắc nghiệm *Green Choices Quiz* và xưởng thiết kế *Design Studio* cho học sinh:
+**https://nnhthuong.github.io/our-green-neighborhood/design-studio.html**
 
 ## 🎮 Cách chơi
 

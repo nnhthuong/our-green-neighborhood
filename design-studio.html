@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 — Green Choices Quiz &amp; Design Studio</title>
+<style>
+:root{color-scheme:light;--ink:#17352b;--paper:#fdfcf6;--blue:#1f4e79;--green:#2e9e5b;--line:#cfe3d4}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#bfe7ff 0,#e8f9e9 340px,var(--paper) 341px);color:var(--ink);font:17px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:18px 16px 30px}
+.vi{display:block;font-size:.78em;color:#5b7268;font-weight:400}
+header.hero{text-align:center;padding:8px 0 2px}
+header.hero h1{font-size:clamp(28px,5.4vw,46px);margin:6px 0 2px;color:var(--blue);letter-spacing:.3px}
+header.hero p{margin:2px 0;color:#33604c;font-weight:600}
+.scene{width:min(680px,94vw);height:auto}
+nav.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+nav.tabs a{ text-decoration:none;background:#fff;border:2px solid var(--green);color:#1c6b3a;font-weight:700;border-radius:999px;padding:8px 18px;box-shadow:0 2px 6px #0001}
+nav.tabs a:hover{background:#eafaf0}
+section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-top:18px;box-shadow:0 4px 14px #1f4e7912}
+h2{margin:0 0 4px;color:var(--blue);font-size:clamp(21px,3.4vw,28px)}
+.lead{margin:4px 0 12px}
+.qcard{border:2px solid #eef3ee;border-radius:14px;padding:14px 16px;margin:14px 0;background:#fffdf4}
+.qcard.done-good{border-color:#9ed3ae;background:#f3fbf4}
+.qcard.done-look{border-color:#f2cf8b;background:#fffaf0}
+.qhead{display:flex;gap:14px;align-items:center}
+.qhead svg{flex:0 0 64px}
+.qtitle{font-weight:700;font-size:18px}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.opt{flex:1 1 200px;border:2px solid #bcd8c2;background:#fff;border-radius:12px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;text-align:left;transition:transform .08s, background .15s}
+.opt:hover{transform:translateY(-1px);background:#f2fbf4}
+.opt.picked-good{background:#2e9e5b;border-color:#2e9e5b;color:#fff}
+.opt.picked-look{background:#f4b942;border-color:#e09f1f;color:#4a3200}
+.opt:disabled{cursor:default;opacity:.92}
+.feedback{min-height:1.4em;margin:10px 0 0;font-weight:600}
+.feedback .verdict-good{color:#1c7a3f}
+.feedback .verdict-look{color:#9a6a00}
+.scorebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#eef8f0;border:1px dashed #9ed3ae;border-radius:12px;padding:10px 14px;margin-top:6px}
+.leaves{font-size:22px;letter-spacing:4px}
+.frame{font-size:19px;background:#fff8e6;border:1.5px solid #f2cf8b;border-radius:12px;padding:10px 14px;margin-top:12px}
+.frame b{color:#b3541e}
+.grouprow{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:6px 0 2px}
+label.fl{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],textarea,select{font:inherit;border:1.5px solid #bcd8c2;border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:3.2em;resize:vertical}
+.palette{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.zonebtn{border:2.5px solid transparent;border-radius:12px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.zonebtn small{display:block;font-weight:400;font-size:.78em}
+.zonebtn[aria-pressed="true"]{border-color:#17352b;box-shadow:0 0 0 2px #fff inset}
+.z1{background:#b9ecae}.z2{background:#ffe08a}.z3{background:#aed6ff}.z4{background:#dec7ff}.z0{background:#fff;border-color:#c9d6cc}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:min(100%,520px);margin:12px auto}
+.cell{aspect-ratio:1;border:1.5px solid #c9d6cc;border-radius:10px;background:#fff;font-size:13px;font-weight:700;color:#33523f;cursor:pointer;padding:2px;transition:transform .06s}
+.cell:hover{transform:scale(1.03)}
+.cell[data-z="1"]{background:#b9ecae}.cell[data-z="2"]{background:#ffe08a}.cell[data-z="3"]{background:#aed6ff}.cell[data-z="4"]{background:#dec7ff}
+.counts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 2px}
+.chip{border-radius:999px;padding:4px 12px;font-weight:700;font-size:14.5px}
+.c1{background:#b9ecae}.c2{background:#ffe08a}.c3{background:#aed6ff}.c4{background:#dec7ff}.c0{background:#eef1ee}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button.act{border:0;border-radius:12px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}
+button.act.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+button:focus-visible,a:focus-visible,.opt:focus-visible,.cell:focus-visible,.zonebtn:focus-visible{outline:3px solid #f4b942;outline-offset:2px}
+footer{margin-top:20px;text-align:center;color:#5b7268;font-size:14.5px}
+.leafburst{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.leafburst span{position:absolute;top:-30px;font-size:26px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(300deg);opacity:.9}}
+@media print{body{background:#fff} nav.tabs,.actions,.noprint{display:none!important} section{box-shadow:none;break-inside:avoid} .grid{width:380px}}
+</style>
+</head>
+<body><main>
+<header class="hero">
+<svg class="scene" viewBox="0 0 680 150" role="img" aria-label="A green home with a solar panel, a tree and sorting bins">
+<circle cx="70" cy="38" r="24" fill="#FFC93C"/><g stroke="#FFC93C" stroke-width="4" stroke-linecap="round"><line x1="70" y1="4" x2="70" y2="14"/><line x1="36" y1="38" x2="46" y2="38"/><line x1="104" y1="38" x2="94" y2="38"/><line x1="46" y1="14" x2="53" y2="21"/><line x1="94" y1="14" x2="87" y2="21"/></g>
+<ellipse cx="180" cy="34" rx="42" ry="15" fill="#ffffff"/><ellipse cx="212" cy="26" rx="30" ry="12" fill="#ffffff"/>
+<ellipse cx="520" cy="28" rx="38" ry="13" fill="#ffffff"/><ellipse cx="548" cy="21" rx="26" ry="10" fill="#ffffff"/>
+<rect x="0" y="128" width="680" height="22" fill="#8ED081"/>
+<g><rect x="300" y="58" width="120" height="72" fill="#FFF3D6" stroke="#E0A458" stroke-width="3"/><polygon points="288,60 360,18 432,60" fill="#E4572E"/><rect x="382" y="34" width="34" height="20" rx="3" fill="#2E6FCE" transform="rotate(24 399 44)"/><line x1="388" y1="30" x2="394" y2="52" stroke="#bcd8ff" stroke-width="2" transform="rotate(24 399 44)"/><rect x="346" y="94" width="28" height="36" fill="#8A5A2B"/><rect x="312" y="72" width="24" height="24" fill="#AED6FF" stroke="#2E6FCE" stroke-width="2"/><rect x="384" y="72" width="24" height="24" fill="#AED6FF" stroke="#2E6FCE" stroke-width="2"/><circle cx="360" cy="112" r="3" fill="#FFD93C"/></g>
+<g><rect x="472" y="86" width="7" height="44" fill="#8A5A2B"/><circle cx="476" cy="66" r="26" fill="#57A773"/><circle cx="458" cy="78" r="17" fill="#6FBF73"/><circle cx="494" cy="78" r="17" fill="#6FBF73"/><circle cx="466" cy="60" r="4" fill="#E4572E"/><circle cx="486" cy="70" r="4" fill="#E4572E"/><circle cx="476" cy="52" r="4" fill="#E4572E"/></g>
+<g><rect x="196" y="96" width="24" height="34" rx="3" fill="#2E6FCE"/><rect x="226" y="96" width="24" height="34" rx="3" fill="#FFC93C"/><rect x="256" y="96" width="24" height="34" rx="3" fill="#57A773"/><text x="208" y="118" font-size="15" text-anchor="middle" fill="#fff">♻</text><text x="238" y="118" font-size="15" text-anchor="middle" fill="#5b4300">♻</text><text x="268" y="118" font-size="15" text-anchor="middle" fill="#fff">♻</text></g>
+<g><circle cx="120" cy="112" r="5" fill="#E4572E"/><circle cx="140" cy="120" r="4" fill="#FFC93C"/><rect x="96" y="124" width="70" height="5" rx="2" fill="#57A773"/></g>
+</svg>
+<h1>My Home, Our Green Future</h1>
+<p>English 7 · Lesson 1<span class="vi">Tiếng Anh 7 · Tiết 1</span></p>
+</header>
+
+<nav class="tabs">
+<a href="#quiz">🌱 Green Choices Quiz · <small>Phiếu 1</small></a>
+<a href="#design">🏠 Design Studio · <small>Phiếu 2</small></a>
+</nav>
+
+<div class="grouprow">
+<label class="fl" style="flex:1 1 260px;margin:0">Group / <small>Nhóm</small><input type="text" id="groupName" placeholder="e.g. Green Stars"></label>
+</div>
+
+<section id="quiz">
+<h2>🌱 Green Choices Quiz<span class="vi">Trắc nghiệm lựa chọn xanh — Phiếu 1 · Discover</span></h2>
+<p class="lead">Choose what to do, then tell your partner why. You may choose another way if you can explain it.<span class="vi">Chọn một cách xử lý rồi nói lý do với bạn. Có thể nêu cách khác nếu giải thích được.</span></p>
+
+<div class="qcard" id="card1">
+<div class="qhead">
+<svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="A schoolbag"><path d="M22 14 a10 8 0 0 1 20 0" fill="none" stroke="#8A5A2B" stroke-width="4"/><rect x="12" y="16" width="40" height="38" rx="8" fill="#E4572E"/><rect x="20" y="30" width="24" height="16" rx="5" fill="#FF8C42"/><path d="M20 24 l6 5 M32 22 l0 7 M44 24 l-6 5" stroke="#FFF3D6" stroke-width="2.4" stroke-dasharray="3.4 3"/></svg>
+<div><div class="qtitle">1. A schoolbag has loose stitches.</div><span class="vi">Một chiếc cặp bị bung đường chỉ.</span></div>
+</div>
+<div class="opts">
+<button type="button" class="opt" data-q="q1" data-v="repair">🔧 Repair it.<span class="vi">Sửa lại.</span></button>
+<button type="button" class="opt" data-q="q1" data-v="throw">🗑 Throw it away without checking.<span class="vi">Vứt đi mà không kiểm tra.</span></button>
+</div>
+<p class="feedback" id="fb-q1" aria-live="polite"></p>
+</div>
+
+<div class="qcard" id="card2">
+<div class="qhead">
+<svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="An open book"><path d="M32 14 C24 8 14 8 8 10 V48 C14 46 24 46 32 52 C40 46 50 46 56 48 V10 C50 8 40 8 32 14 Z" fill="#AED6FF" stroke="#2E6FCE" stroke-width="2.5"/><line x1="32" y1="14" x2="32" y2="52" stroke="#2E6FCE" stroke-width="2.5"/><path d="M14 18 C20 16 26 17 29 19 M14 27 C20 25 26 26 29 28 M35 19 C38 17 44 16 50 18 M35 28 C38 26 44 25 50 27" stroke="#2E6FCE" stroke-width="2" fill="none"/></svg>
+<div><div class="qtitle">2. You have finished reading a book in good condition.</div><span class="vi">Em đã đọc xong một cuốn sách còn tốt.</span></div>
+</div>
+<div class="opts">
+<button type="button" class="opt" data-q="q2" data-v="share">🤝 Share it.<span class="vi">Chia sẻ cho người khác.</span></button>
+<button type="button" class="opt" data-q="q2" data-v="throw">🗑 Throw it away.<span class="vi">Vứt đi.</span></button>
+</div>
+<p class="feedback" id="fb-q2" aria-live="polite"></p>
+</div>
+
+<div class="qcard" id="card3">
+<div class="qhead">
+<svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="A cardboard box"><polygon points="10,26 32,16 54,26 54,50 10,50" fill="#E8B04B"/><polygon points="10,26 32,36 54,26 32,16" fill="#C98F2D"/><line x1="32" y1="36" x2="32" y2="50" stroke="#A8741F" stroke-width="2.4"/><path d="M18 42 l6 -4 M40 40 l6 4" stroke="#FFF3D6" stroke-width="2.4"/></svg>
+<div><div class="qtitle">3. A clean cardboard box could hold your materials.</div><span class="vi">Một chiếc hộp bìa sạch có thể đựng đồ dùng của em.</span></div>
+</div>
+<div class="opts">
+<button type="button" class="opt" data-q="q3" data-v="reuse">📦 Reuse it.<span class="vi">Dùng lại hộp.</span></button>
+<button type="button" class="opt" data-q="q3" data-v="buy">🛒 Buy a new holder first.<span class="vi">Mua giá đựng mới trước.</span></button>
+</div>
+<p class="feedback" id="fb-q3" aria-live="polite"></p>
+</div>
+
+<div class="scorebar"><span class="leaves" id="leaves">⚪⚪⚪</span><b id="scoreText">Green choices: 0 / 3</b><span class="vi">Số lựa chọn xanh của em</span></div>
+<div class="frame">🗣 I choose to <b id="frameVerb">______</b> because <b>______</b>.<span class="vi">Nói với bạn: em chọn làm gì và vì sao.</span></div>
+</section>
+
+<section id="design">
+<h2>🏠 Design Studio<span class="vi">Xưởng thiết kế — Phiếu 2 · Design</span></h2>
+<p class="lead">The grid is 20 × 20 cm; each cell is 4 × 4 cm. Pick a zone, then tap the cells to paint it. Tap a painted cell again to clear it.<span class="vi">Lưới 20 × 20 cm, mỗi ô 4 × 4 cm. Chọn một vùng rồi bấm vào ô. Bấm lại để xóa vùng ở ô đó.</span></p>
+
+<div class="palette" role="group" aria-label="Zones">
+<button type="button" class="zonebtn z1" data-zone="1" aria-pressed="true">🌿 Green corner<small>Góc xanh</small></button>
+<button type="button" class="zonebtn z2" data-zone="2" aria-pressed="false">🔧 Repair corner<small>Góc sửa đồ</small></button>
+<button type="button" class="zonebtn z3" data-zone="3" aria-pressed="false">♻️ Sorting corner<small>Góc phân loại</small></button>
+<button type="button" class="zonebtn z4" data-zone="4" aria-pressed="false">🤝 Sharing corner<small>Góc chia sẻ</small></button>
+<button type="button" class="zonebtn z0" data-zone="0" aria-pressed="false">⌫ Eraser<small>Tẩy</small></button>
+</div>
+
+<div class="grid" id="grid" aria-label="Design grid, 5 by 5"></div>
+<div class="counts">
+<span class="chip c1">🌿 Green: <b id="n1">0</b></span>
+<span class="chip c2">🔧 Repair: <b id="n2">0</b></span>
+<span class="chip c3">♻️ Sorting: <b id="n3">0</b></span>
+<span class="chip c4">🤝 Sharing: <b id="n4">0</b></span>
+<span class="chip c0">Empty: <b id="n0">25</b></span>
+</div>
+
+<label class="fl">Base size and height / <small>Kích thước đế và chiều cao</small>
+<input type="text" id="fSize" placeholder="Base max 20 × 20 cm, height max 25 cm · Đế tối đa 20 × 20 cm, cao tối đa 25 cm"></label>
+<label class="fl">Two used materials / <small>Hai vật liệu đã qua sử dụng</small>
+<input type="text" id="fMat"></label>
+<label class="fl">What I will test: the function, the test objects, the time and the pass condition / <small>Chức năng sẽ thử, vật thử, thời gian và điều kiện đạt</small>
+<textarea id="fTest"></textarea></label>
+<label class="fl">Feedback and my planned change / <small>Góp ý và thay đổi dự kiến</small>
+<textarea id="fChange"></textarea></label>
+
+<p>Copy your drawing and test conditions onto Phiếu 2. Measure and test on the real model in Lesson 2.<span class="vi">Chuyển bản vẽ và điều kiện thử sang Phiếu 2. Đo và thử trên mô hình khi vào tiết 2.</span></p>
+<div class="actions">
+<button type="button" class="act" id="btnPrint">🖨 Print / In phiếu</button>
+<button type="button" class="act alt" id="btnClear">↺ Clear the grid / Xóa lưới</button>
+</div>
+</section>
+
+<footer>Nguyễn Ngọc Hoài Thương · THCS Lương Thế Vinh · English 7<span class="vi">Học liệu số tự chạy — mở trực tiếp bằng trình duyệt, không cần mạng.</span></footer>
+</main>
+<div class="leafburst" id="burst" hidden></div>
+<script>
+"use strict";
+const QUIZ = {
+  q1: {answer: "repair", word: "repair it", hint: "Đường chỉ bung có thể sửa nếu phần còn lại của ba lô vẫn tốt."},
+  q2: {answer: "share",  word: "share it",  hint: "Cuốn sách còn tốt có thể được người khác đọc tiếp."},
+  q3: {answer: "reuse",  word: "reuse it",  hint: "Hộp sạch có thể dùng lại đúng chức năng em cần."}
+};
+const picked = {};
+function refreshQuiz() {
+  let good = 0, answered = 0, lastWord = null;
+  for (const k of Object.keys(QUIZ)) {
+    if (picked[k]) { answered++; if (picked[k] === QUIZ[k].answer) { good++; lastWord = QUIZ[k].word; } }
+  }
+  document.getElementById("leaves").textContent = "🌿".repeat(good) + "⚪".repeat(3 - good);
+  document.getElementById("scoreText").textContent = "Green choices: " + good + " / 3";
+  if (lastWord) document.getElementById("frameVerb").textContent = lastWord;
+  if (good === 3) leafBurst();
+}
+function leafBurst() {
+  const box = document.getElementById("burst");
+  box.hidden = false; box.innerHTML = "";
+  const icons = ["🌿","🍃","🌱","💚"];
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement("span");
+    s.textContent = icons[i % icons.length];
+    s.style.left = (4 + Math.random() * 92) + "vw";
+    s.style.animationDelay = (Math.random() * 0.45) + "s";
+    box.appendChild(s);
+  }
+  setTimeout(() => { box.hidden = true; box.innerHTML = ""; }, 2600);
+}
+document.querySelectorAll(".opt").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const q = btn.dataset.q, v = btn.dataset.v, spec = QUIZ[q];
+    picked[q] = v;
+    const card = btn.closest(".qcard");
+    card.querySelectorAll(".opt").forEach(b => {
+      b.disabled = false;
+      b.classList.remove("picked-good", "picked-look");
+    });
+    const ok = v === spec.answer;
+    btn.classList.add(ok ? "picked-good" : "picked-look");
+    card.classList.remove("done-good", "done-look");
+    card.classList.add(ok ? "done-good" : "done-look");
+    document.getElementById("fb-" + q).innerHTML =
+      (ok ? '<span class="verdict-good">✔ Hợp lý. </span>' : '<span class="verdict-look">↺ Xem lại. </span>') +
+      "<span class='vi' style='display:inline'>" + spec.hint + "</span>";
+    refreshQuiz();
+  });
+});
+const ZONES = ["", "Green", "Repair", "Sorting", "Sharing"];
+let curZone = "1";
+document.querySelectorAll(".zonebtn").forEach(b => {
+  b.addEventListener("click", () => {
+    curZone = b.dataset.zone;
+    document.querySelectorAll(".zonebtn").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  });
+});
+const grid = document.getElementById("grid");
+const cells = [];
+function refreshCounts() {
+  const n = [0, 0, 0, 0, 0];
+  cells.forEach(c => n[Number(c.dataset.z)]++);
+  for (let z = 0; z <= 4; z++) document.getElementById("n" + z).textContent = n[z];
+}
+for (let i = 0; i < 25; i++) {
+  const cell = document.createElement("button");
+  cell.type = "button"; cell.className = "cell"; cell.dataset.z = "0";
+  const pos = "Row " + (Math.floor(i / 5) + 1) + ", column " + (i % 5 + 1);
+  const paint = () => {
+    cell.textContent = cell.dataset.z === "0" ? "" : ZONES[Number(cell.dataset.z)];
+    cell.setAttribute("aria-label", pos + ": " + (cell.dataset.z === "0" ? "empty" : ZONES[Number(cell.dataset.z)]));
+  };
+  cell.addEventListener("click", () => {
+    cell.dataset.z = (cell.dataset.z === curZone || curZone === "0") ? "0" : curZone;
+    paint(); refreshCounts();
+  });
+  paint();
+  cells.push(cell); grid.appendChild(cell);
+}
+refreshCounts();
+document.getElementById("btnClear").addEventListener("click", () => {
+  cells.forEach(c => { c.dataset.z = "0"; c.textContent = ""; });
+  refreshCounts();
+});
+document.getElementById("btnPrint").addEventListener("click", () => window.print());
+</script>
+</body></html>
